@@ -1,6 +1,6 @@
 # Generator input for velnor-gen. Run `velnor-gen --root . generate` after a change.
-# The runner is the repository's own velnor runner; its label spells like a
-# GitHub-hosted image, so it declares `hosted`.
+# A GitHub-hosted runner image: the repository is in no velnor runner group,
+# so it declares `hosted`.
 runner = "ubuntu-26.04"
 hosted = true
 required_check = "Required"
@@ -11,3 +11,6 @@ shape = "one-job"
 [[lint]]
 kind = "jactionlint"
 config = ".github/jactionlint.yaml"
+
+[[lint]]
+kind = "generated-check"
