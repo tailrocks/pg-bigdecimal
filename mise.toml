@@ -10,16 +10,27 @@ rust = { version = "1.100.0", profile = "minimal", components = [
   "x86_64-unknown-linux-gnu",
   "aarch64-unknown-linux-gnu",
 ], mr_boxington = true }
-"aqua:nextest-rs/nextest/cargo-nextest" = "0.9.151"
+# The github backend (not aqua) picks the musl archive on musl hosts: the aqua
+# registry maps every linux/arm64 host to the glibc archive.
+"github:nextest-rs/nextest" = { version = "cargo-nextest-0.9.151", version_prefix = "cargo-nextest-" }
 # jactionlint shells out to shellcheck for `run:` steps.
 jactionlint = "2.3.0"
 shellcheck = "0.11.0"
 # velnor-gen writes the CI workflow. Linux takes the release asset. The
 # release has no macOS asset, so macOS builds the same commit from source.
-# The version here must equal the version in .velnor/rust-ci.lock. `matching`
-# (not a glob `asset_pattern`) keeps the asset choice arch-aware: a glob locks
-# the x86_64 archive into the linux-arm64 slots of mise.lock.
-# Bump both with `velnor-gen pin-helper <version>`.
+# `matching` (not a glob `asset_pattern`) keeps the asset choice arch-aware: a
+# glob locks the x86_64 archive into the linux-arm64 slots of mise.lock.
+#
+# Update the generator to release <version> (for example 0.1.117):
+#   1. Set the release tag below to `tools-v<version>` and the cargo `rev:`
+#      to the commit of that tag
+#      (`gh api repos/tailrocks/velnor-new/commits/tools-v<version> --jq .sha`).
+#   2. `mise install`, so the new binary is the one that runs.
+#   3. `velnor-gen --root . pin-helper <version>` rewrites .velnor/rust-ci.lock.
+#   4. `mise lock --platform linux-arm64,linux-arm64-musl,linux-x64,linux-x64-musl,macos-arm64,macos-x64,windows-x64`
+#      refreshes mise.lock.
+#   5. `velnor-gen --root . generate`, then `velnor-gen --root . check`.
+# The version here must equal the version in .velnor/rust-ci.lock.
 "github:tailrocks/velnor-new" = { version = "tools-v0.1.116", matching = "velnor-gen", os = ["linux"] }
 "cargo:https://github.com/tailrocks/velnor-new" = { version = "rev:5e3c38d6eca734106e0f2b0e677f9191be26c012", crate = "velnor-gen", os = ["macos"] }
 
@@ -51,6 +62,8 @@ run = "cargo fmt --all -- --check"
 [tasks.workflows]
 description = "Fail when a generated workflow differs from velnor-gen output"
 run = "velnor-gen --root . check"
+# velnor-gen ships no Windows build, so the check is skipped there, not failed.
+run_windows = "echo skipping the workflows check: velnor-gen has no Windows build"
 
 [tasks.ci]
 description = "Local aggregate of install, build, test, lint, fmt, and workflows"
