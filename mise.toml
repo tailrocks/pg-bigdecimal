@@ -1,9 +1,33 @@
+min_version = { hard = "2026.11.1", soft = "2026.11.12" }
+
 [tools]
-"aqua:nextest-rs/nextest/cargo-nextest" = "0.9.140"
+# Rust and its wrapper. rust-toolchain.toml mirrors the rust entry.
+mr-boxington = "1.30.0"
+rust = { version = "1.100.0", profile = "minimal", components = [
+  "clippy",
+  "rustfmt",
+], targets = [
+  "x86_64-unknown-linux-gnu",
+  "aarch64-unknown-linux-gnu",
+], mr_boxington = true }
+"aqua:nextest-rs/nextest/cargo-nextest" = "0.9.151"
+# jactionlint shells out to shellcheck for `run:` steps.
+jactionlint = "2.3.0"
+shellcheck = "0.11.0"
+# velnor-gen writes the CI workflow. Linux takes the release asset. The
+# release has no macOS asset, so macOS builds the same commit from source.
+# The version here must equal the version in .velnor/rust-ci.lock.
+# Bump both with `velnor-gen pin-helper <version>`.
+"github:tailrocks/velnor-new" = { version = "tools-v0.1.116", asset_pattern = "velnor-gen-*-unknown-linux-musl.tar.gz", os = ["linux"] }
+"cargo:https://github.com/tailrocks/velnor-new" = { version = "rev:5e3c38d6eca734106e0f2b0e677f9191be26c012", crate = "velnor-gen", os = ["macos"] }
 
 [settings]
 idiomatic_version_file_enable_tools = ["rust"]
 lockfile = true
+
+[wrappers.cargo]
+command = "mbx"
+env = { MBX_CARGO_SHIM_MODE = "1" }
 
 [tasks.install]
 description = "Provision every pinned tool from mise.lock"
@@ -11,17 +35,21 @@ run = "mise install --locked"
 
 [tasks.build]
 description = "Compile every workspace target with a real codegen build"
-run = "cargo build --workspace --all-targets --all-features"
+run = "cargo build --workspace --all-targets --all-features --locked"
 
 [tasks.test]
-run = "cargo nextest run --workspace --all-features"
+run = "cargo nextest run --workspace --all-features --locked"
 
 [tasks.lint]
-run = "cargo clippy --workspace --all-targets --all-features -- -D warnings"
+run = "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings"
 
 [tasks.fmt]
 run = "cargo fmt --all -- --check"
 
+[tasks.workflows]
+description = "Fail when a generated workflow differs from velnor-gen output"
+run = "velnor-gen --root . check"
+
 [tasks.ci]
-description = "Local aggregate of install, build, test, lint, and fmt"
-depends = ["install", "build", "test", "lint", "fmt"]
+description = "Local aggregate of install, build, test, lint, fmt, and workflows"
+depends = ["install", "build", "test", "lint", "fmt", "workflows"]

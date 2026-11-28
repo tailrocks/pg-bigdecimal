@@ -1,0 +1,67 @@
+{
+  "roots": {
+    "Cargo.toml": {
+      "target_dir": "target",
+      "members": [
+        {
+          "name": "pg-bigdecimal",
+          "version": "0.1.0",
+          "manifest": "Cargo.toml",
+          "dependencies": [
+            {
+              "name": "bigdecimal",
+              "kind": "normal",
+              "manifest": null
+            },
+            {
+              "name": "byteorder",
+              "kind": "normal",
+              "manifest": null
+            },
+            {
+              "name": "bytes",
+              "kind": "normal",
+              "manifest": null
+            },
+            {
+              "name": "num-bigint",
+              "kind": "normal",
+              "manifest": null
+            },
+            {
+              "name": "num-integer",
+              "kind": "normal",
+              "manifest": null
+            },
+            {
+              "name": "num-traits",
+              "kind": "normal",
+              "manifest": null
+            },
+            {
+              "name": "postgres-types",
+              "kind": "normal",
+              "manifest": null
+            }
+          ],
+          "targets": [
+            {
+              "name": "pg_bigdecimal",
+              "kinds": [
+                "lib"
+              ],
+              "tests": true,
+              "doctest": true,
+              "source": "src/lib.rs",
+              "requires_features": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "manifests": {
+    "Cargo.toml": "2dba4899c80952953cd652df87fc44e2070b9aab4eb53ddccb84f27efe4eadc7"
+  },
+  "layout": "b1a35a68f14e696205874893c07fd24fdb88882b47c23cc0e0c80a30c7d53759"
+}
