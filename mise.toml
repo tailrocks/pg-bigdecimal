@@ -12,7 +12,7 @@ rust = { version = "1.100.0", profile = "minimal", components = [
 ], mr_boxington = true }
 # The github backend (not aqua) picks the musl archive on musl hosts: the aqua
 # registry maps every linux/arm64 host to the glibc archive.
-"github:nextest-rs/nextest" = { version = "cargo-nextest-0.9.151", version_prefix = "cargo-nextest-" }
+"github:nextest-rs/nextest" = { version = "0.9.152", version_prefix = "cargo-nextest-" }
 # jactionlint shells out to shellcheck for `run:` steps.
 jactionlint = "2.3.0"
 shellcheck = "0.11.0"
