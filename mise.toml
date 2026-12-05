@@ -15,7 +15,7 @@ rust = { version = "1.100.0", profile = "minimal", components = [
 "github:nextest-rs/nextest" = { version = "cargo-nextest-0.9.151", version_prefix = "cargo-nextest-" }
 # jactionlint shells out to shellcheck for `run:` steps.
 jactionlint = "2.3.0"
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 # velnor-gen writes the CI workflow. Linux takes the release asset. The
 # release has no macOS asset, so macOS builds the same commit from source.
 # `matching` (not a glob `asset_pattern`) keeps the asset choice arch-aware: a
