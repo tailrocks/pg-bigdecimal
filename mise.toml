@@ -2,7 +2,7 @@ min_version = { hard = "2026.11.1", soft = "2026.11.12" }
 
 [tools]
 # Rust and its wrapper. rust-toolchain.toml mirrors the rust entry.
-mr-boxington = "1.30.0"
+mr-boxington = "1.32.0"
 rust = { version = "1.100.0", profile = "minimal", components = [
   "clippy",
   "rustfmt",
