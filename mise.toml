@@ -14,7 +14,7 @@ rust = { version = "1.100.0", profile = "minimal", components = [
 # registry maps every linux/arm64 host to the glibc archive.
 "github:nextest-rs/nextest" = { version = "cargo-nextest-0.9.151", version_prefix = "cargo-nextest-" }
 # jactionlint shells out to shellcheck for `run:` steps.
-jactionlint = "2.3.0"
+jactionlint = "v2.7.1"
 shellcheck = "0.11.0"
 # velnor-gen writes the CI workflow. Linux takes the release asset. The
 # release has no macOS asset, so macOS builds the same commit from source.
