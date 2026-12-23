@@ -12,7 +12,7 @@ rust = { version = "1.100.1", profile = "minimal", components = [
 ], mr_boxington = true }
 # The github backend (not aqua) picks the musl archive on musl hosts: the aqua
 # registry maps every linux/arm64 host to the glibc archive.
-"github:nextest-rs/nextest" = { version = "0.9.152", version_prefix = "cargo-nextest-" }
+"github:nextest-rs/nextest" = { version = "0.9.154", version_prefix = "cargo-nextest-" }
 # jactionlint shells out to shellcheck for `run:` steps.
 jactionlint = "v2.7.1"
 shellcheck = "0.12.0"
@@ -31,7 +31,7 @@ shellcheck = "0.12.0"
 #      refreshes mise.lock.
 #   5. `velnor-gen --root . generate`, then `velnor-gen --root . check`.
 # The version here must equal the version in .velnor/rust-ci.lock.
-"github:tailrocks/velnor-new" = { version = "tools-v0.1.116", matching = "velnor-gen", os = ["linux"] }
+"github:tailrocks/velnor-new" = { version = "tools-v0.1.141", matching = "velnor-gen", os = ["linux"] }
 "cargo:https://github.com/tailrocks/velnor-new" = { version = "rev:5e3c38d6eca734106e0f2b0e677f9191be26c012", crate = "velnor-gen", os = ["macos"] }
 
 [settings]
